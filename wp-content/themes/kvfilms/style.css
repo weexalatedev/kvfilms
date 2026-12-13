@@ -1,0 +1,16 @@
+/*
+Theme Name: KV Films
+Theme URI: https://www.kvfilms.in
+Author: WeExalate
+Description: Custom theme for KV Films, rebuilt 1:1 from the studio's static site. Layout lives in Elementor (free) pages built from the theme's own widgets; content lives in Secure Custom Fields, the kvfilms-core plugin's post types and the Site Settings options page.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kvfilms
+Domain Path: /languages
+*/
+
+/* Styles are enqueued from assets/css by inc/enqueue.php. This file only carries the theme header. */
