@@ -1,0 +1,215 @@
+/*
+ * KV Films theme overrides.
+ *
+ * Hand-written. Loaded after the generated Webflow port (tokens, webflow, base,
+ * components, header, footer), so rules here win at equal specificity.
+ * Sections: WordPress core classes, loading and no-JS states, reduced motion,
+ * admin bar, fixes to clone defects, post content.
+ */
+
+/* ---------- WordPress core classes ---------- */
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+	background-color: var(--_color---swatch--white, #f3f4f6);
+	clip: auto !important;
+	clip-path: none;
+	color: var(--_color---swatch--black, #0b0c10);
+	display: block;
+	height: auto;
+	left: 0.5rem;
+	padding: 1rem 1.5rem;
+	top: 0.5rem;
+	width: auto;
+	z-index: 100000;
+}
+
+.alignleft {
+	float: left;
+	margin: 0 1.5em 1em 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0 0 1em 1.5em;
+}
+
+.aligncenter {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.wp-caption,
+.wp-block-image figcaption,
+.gallery-caption {
+	font-size: var(--_typography---font-size--text-small, 0.875rem);
+	opacity: 0.7;
+}
+
+/* Skip link: keep the clone's look, make sure it is reachable and visible on focus. */
+.nav_skip_wrap:focus-visible {
+	pointer-events: auto;
+}
+
+/* ---------- Loading state ----------
+ * head.js adds .kvf-loading to <html> when JavaScript runs and the visitor has not asked
+ * for reduced motion; main.js removes it after the page-load animation starts.
+ * The animation below is a failsafe: content shows after 3s even if a script fails.
+ */
+
+.kvf-loading .page_wrap {
+	animation: kvf-reveal 0s linear 3s forwards;
+	visibility: hidden;
+}
+
+@keyframes kvf-reveal {
+	to {
+		visibility: visible;
+	}
+}
+
+/* Without JavaScript nothing animates: hide the overlays that only scripts can dismiss. */
+html:not(.w-mod-js) .loading_wrap,
+html:not(.w-mod-js) .transition_wrap,
+html:not(.w-mod-js) .floating-elements_wrap {
+	display: none;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.loading_wrap,
+	.transition_wrap,
+	.floating-elements_wrap {
+		display: none !important;
+	}
+
+	[data-nav-marquee-list],
+	[data-css-marquee-list] {
+		animation: none !important;
+	}
+}
+
+/* ---------- Admin bar ---------- */
+
+.admin-bar .nav_wrap {
+	top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+	.admin-bar .nav_wrap {
+		top: 46px;
+	}
+}
+
+/* ---------- Clone defects fixed here (the generated files are not edited) ---------- */
+
+/* components/cursor.css has a stray ")" in the "visible" selector, so the cursor never shows. */
+body:has([data-cursor-status="true"]) .custom-cursor_wrap {
+	opacity: 1;
+}
+
+/* The cursor only makes sense with a fine pointer. */
+@media (hover: none), (pointer: coarse) {
+	.floating-elements_wrap {
+		display: none !important;
+	}
+}
+
+/* ---------- Post content (News articles, default page template) ---------- */
+
+.kvf-entry {
+	padding-bottom: var(--_spacing---space--10, 6rem);
+	padding-top: 13.75rem;
+}
+
+.kvf-entry_header {
+	margin-bottom: var(--_spacing---space--8, 4rem);
+}
+
+.kvf-entry_meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 1.5em;
+	opacity: 0.7;
+}
+
+.kvf-entry_media {
+	margin-bottom: var(--_spacing---space--8, 4rem);
+}
+
+.kvf-entry_media img {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+.kvf-entry_content > * + * {
+	margin-top: 1em;
+}
+
+.kvf-entry_content img {
+	height: auto;
+	max-width: 100%;
+}
+
+.kvf-pagination {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	padding-bottom: var(--_spacing---space--10, 6rem);
+}
+
+.kvf-empty {
+	padding-bottom: var(--_spacing---space--10, 6rem);
+	padding-top: 13.75rem;
+}
+
+.kvf-search-form {
+	display: flex;
+	gap: 1rem;
+	margin-top: 2rem;
+	max-width: 32rem;
+}
+
+.kvf-search-form input[type="search"] {
+	background: transparent;
+	border: var(--border-width--main, 1px) solid currentColor;
+	color: inherit;
+	flex: 1;
+	font: inherit;
+	padding: 0.75rem 1rem;
+}
+
+/* News card title is a link in WordPress (the clone linked only the image). */
+.news_card_heading a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.news_card_heading a:hover,
+.news_card_heading a:focus-visible {
+	text-decoration: underline;
+}

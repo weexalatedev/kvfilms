@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Port the Webflow CSS of the KV Films clone into the kvfilms theme.
+
+Inputs (read only):
+  kvfilms/public/site/<site-id>/css/*.css   compiled Webflow CSS (shared + one purged file per page)
+  kvfilms/site-content/*.ts                 page HTML, for the inline <style> embeds
+  kvfilms/lib/projectPage.ts                CSS of the project single page
+
+Outputs (overwritten on every run, so do not hand-edit them):
+  wp-content/themes/kvfilms/assets/css/webflow/webflow.css   union of the compiled CSS, cascade order kept
+  wp-content/themes/kvfilms/assets/css/tokens.css            @font-face, :root tokens, Elementor bridge
+  wp-content/themes/kvfilms/assets/css/{base,header,footer}.css, components/*.css, widgets/*.css,
+  templates/single-project.css                                inline embeds, one file per owner
+
+The six compiled files come from one Webflow project and are purged per page, so each
+holds a subsequence of one master rule order. They are merged with a topological sort
+over the order each file implies, which restores the master order instead of appending.
+
+Usage:  python3 scripts/build/port_webflow_css.py
+Needs:  Python 3.10+, tinycss2, beautifulsoup4 (pip install -r scripts/requirements.txt)
+"""
+from __future__ import annotations
+
+import hashlib
+import heapq
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import tinycss2
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE_ID = "68be24b22b086720602bcd38"
+CSS_DIR = ROOT / "kvfilms/public/site" / SITE_ID / "css"
+CONTENT = ROOT / "kvfilms/site-content"
+OUT = ROOT / "wp-content/themes/kvfilms/assets/css"
+
+# Shared first, then pages in site order (page ids from kvfilms/app/*/layout.tsx).
+PAGE_ORDER = ["shared", "68be24b22b086720602bcd26", "68c399fc11041df9029d8d1b", "68c399c5544b6c0ad985b6f2",
+              "68c39a290fb4723cc050eff2", "68c39a0bc62d5473ee2d4b58"]
+
+FONT_FILES = {
+    "ReviewCondensed-Bold-Web.woff2": "review-condensed-700.woff2",
+    "Roobert-Regular.otf": "roobert-400.otf",
+    "Roobert-RegularItalic.otf": "roobert-400-italic.otf",
+    "Roobert-SemiBold.otf": "roobert-600.otf",
+    "Roobert-SemiBoldItalic.otf": "roobert-600-italic.otf",
+    "SimplonNorm-Bold-WebS.ttf": "simplon-norm-700-s.ttf",
+    "SimplonNorm-Bold-WebXL.ttf": "simplon-norm-700-xl.ttf",
+    "Proxima-Nova-Thin.ttf": "proxima-nova-100.ttf",
+    "Proxima-Nova-Light.ttf": "proxima-nova-300.ttf",
+    "Proxima-Nova-Regular.ttf": "proxima-nova-400.ttf",
+    "Proxima-Nova-Medium.ttf": "proxima-nova-500.ttf",
+    "Proxima-Nova-Semibold.ttf": "proxima-nova-600.ttf",
+}
+
+# Theme tokens that follow Elementor Site Settings when Elementor is active.
+# Elementor prints its globals on the kit class of <body>, so the bridge is declared on body.
+COLOR_BRIDGE = {
+    "--_color---swatch--black": "primary",
+    "--_color---swatch--white": "secondary",
+    "--_color---swatch--blue": "accent",
+    "--_color---swatch--red": "kvfaccentbright",
+    "--_color---swatch--blue-light": "kvfaccentlight",
+    "--_color---swatch--teal": "kvfaccentdeep",
+    "--_color---swatch--grey-500": "text",
+    "--_color---swatch--grey-50": "kvfsurface",
+    "--_color---swatch--grey-100": "kvfgrey100",
+    "--_color---swatch--grey-300": "kvfborderlight",
+    "--_color---swatch--grey-400": "kvfgrey400",
+    "--_color---swatch--grey-600": "kvfgrey600",
+}
+FONT_BRIDGE = {
+    "--_typography---font-family--secondary": ("kvfdisplay", '"Review Condensed"'),
+    "--_typography---font-family--tertiary": ("kvfbody", "Roobert"),
+    "--_typography---font-family--quaternary": ("kvflabel", '"Simplon Norm"'),
+    "--_typography---font-family--primary": ("kvfalt", '"Proxima Nova"'),
+}
+
+# Owner of each inline <style> embed: (ancestor class, first comment) -> output file.
+EMBEDS = [
+    ("nav_wrap", "Nav Component", "header.css"),
+    ("nav_wrap", "", "header.css"),
+    ("nav_toggle_wrap", "", "header.css"),
+    ("footer_wrap", "", "footer.css"),
+    ("page_code_wrap", "CSS Base", "base.css"),
+    ("page_code_wrap", "CSS Responsive", "base.css"),
+    ("page_code_wrap", "CSS Button", "components/button.css"),
+    ("page_code_wrap", "Custom | CSS", "components/marquee.css"),
+    ("guide_wrap", "", None),  # Webflow grid overlay: dropped
+    ("floating-elements_wrap", "", "components/cursor.css"),
+    ("home-services_wrap", "", "widgets/services-accordion.css"),
+    ("featured-work_wrap", "", "widgets/featured-work.css"),
+    ("home-gallery_wrap", "", "widgets/gallery-parallax.css"),
+    ("home-news_wrap", "", "widgets/news-latest.css"),
+    ("testimonial_wrap", "", "widgets/testimonials-slider.css"),
+    ("work-hero_wrap", "", "widgets/work-hero.css"),
+    ("work-list_wrap", "", "widgets/work-list.css"),
+    ("blog-list_wrap", "", "templates/news.css"),
+    ("page_wrap", "Add auto overflow", "widgets/philosophy-scroll.css"),
+    ("page_wrap", "Contact | CSS", "widgets/contact.css"),
+]
+
+HEADER = "/*\n * {title}\n *\n * GENERATED by scripts/build/port_webflow_css.py from the KV Films Webflow clone.\n * Do not edit: changes are lost on the next run. Put overrides in the theme's own files.\n */\n"
+
+
+def ser(node) -> str:
+    return tinycss2.serialize([node]).strip()
+
+
+def ordered_merge(sequences: list[list[str]]) -> list[str]:
+    """Merge subsequences of one master order, keeping first-seen order between unrelated items."""
+    first_seen: dict[str, int] = {}
+    edges: dict[str, set[str]] = defaultdict(set)
+    indeg: dict[str, int] = defaultdict(int)
+    for seq in sequences:
+        for key in seq:
+            first_seen.setdefault(key, len(first_seen))
+        for a, b in zip(seq, seq[1:]):
+            if a != b and b not in edges[a]:
+                edges[a].add(b)
+                indeg[b] += 1
+    heap = [(first_seen[k], k) for k in first_seen if indeg[k] == 0]
+    heapq.heapify(heap)
+    out: list[str] = []
+    while heap:
+        _, key = heapq.heappop(heap)
+        out.append(key)
+        for nxt in edges[key]:
+            indeg[nxt] -= 1
+            if indeg[nxt] == 0:
+                heapq.heappush(heap, (first_seen[nxt], nxt))
+    if len(out) != len(first_seen):  # conflicting orders: keep the rest in first-seen order
+        rest = sorted((k for k in first_seen if k not in set(out)), key=first_seen.get)
+        print(f"  warning: {len(rest)} rules had conflicting order; appended in first-seen order")
+        out += rest
+    return out
+
+
+def port_compiled() -> tuple[list[str], dict[str, str]]:
+    files = {}
+    for f in CSS_DIR.glob("*.css"):
+        key = "shared" if ".shared." in f.name else f.name.split(".")[2]
+        files[key] = f.read_text(encoding="utf-8")
+    assert set(files) == set(PAGE_ORDER), sorted(files)
+
+    font_faces: dict[str, None] = {}
+    tokens: dict[str, str] = {}
+    top_seqs: list[list[str]] = []
+    top_text: dict[str, str] = {}
+    media_seqs: dict[str, list[list[str]]] = defaultdict(list)
+
+    for page in PAGE_ORDER:
+        seq: list[str] = []
+        local_media: dict[str, list[str]] = defaultdict(list)
+        for node in tinycss2.parse_stylesheet(files[page], skip_whitespace=True, skip_comments=True):
+            if node.type == "at-rule" and node.lower_at_keyword == "font-face":
+                text = ser(node)
+                if "webflow-icons" not in text:
+                    font_faces[text] = None
+                    continue
+            if node.type == "qualified-rule" and tinycss2.serialize(node.prelude).strip() == ":root":
+                for decl in tinycss2.parse_blocks_contents(node.content, skip_whitespace=True, skip_comments=True):
+                    if decl.type == "declaration" and "deleted" not in decl.name:
+                        value = tinycss2.serialize(decl.value).strip()
+                        if decl.name in tokens and tokens[decl.name] != value:
+                            print(f"  note: {decl.name} differs between files; keeping the first value")
+                        tokens.setdefault(decl.name, value)
+                continue
+            if node.type == "at-rule" and node.lower_at_keyword == "media":
+                # Webflow files hold several blocks with the same query, interleaved with base
+                # rules. Each distinct block keeps its own place in the cascade: the key is the
+                # query plus a hash of the block's content, so identical blocks in different
+                # files merge and different blocks never fold into one another.
+                prelude = tinycss2.serialize(node.prelude).strip()
+                inner_rules = [
+                    ser(inner)
+                    for inner in tinycss2.parse_rule_list(node.content, skip_whitespace=True, skip_comments=True)
+                ]
+                digest = hashlib.sha1("\n".join(inner_rules).encode("utf-8")).hexdigest()[:10]
+                key = f"@media {prelude} #{digest}"
+                if key not in seq:
+                    seq.append(key)
+                    local_media[key].extend(inner_rules)
+                continue
+            text = ser(node)
+            seq.append(text)
+            top_text[text] = text
+        top_seqs.append(seq)
+        for key, inner in local_media.items():
+            media_seqs[key].append(inner)
+
+    lines: list[str] = []
+    for key in ordered_merge(top_seqs):
+        if key.startswith("@media "):
+            lines.append(key.rsplit(" #", 1)[0] + " {")
+            lines += ["  " + r for r in ordered_merge(media_seqs[key])]
+            lines.append("}")
+        else:
+            lines.append(top_text[key])
+    return lines, tokens | {"__font_faces__": "\n".join(font_faces)}
+
+
+def fonts_css(font_faces: str) -> str:
+    def swap(m: re.Match) -> str:
+        name = re.sub(r"^[0-9a-f]{24}_", "", m.group(1))
+        return f"url(../fonts/{FONT_FILES[name]})"
+    out = []
+    for face in font_faces.splitlines():
+        face = re.sub(r"url\(\.\./([^)]+)\)", swap, face)
+        face = face.replace(")format(", ") format(")
+        out.append(face.replace("{", " {\n  ").replace(";", ";\n  ").replace("}", "\n}").replace("  \n}", "}"))
+    return "\n".join(out)
+
+
+def tokens_css(tokens: dict[str, str]) -> str:
+    font_faces = tokens.pop("__font_faces__")
+    body = []
+    for var, elementor_id in COLOR_BRIDGE.items():
+        body.append(f"  {var}: var(--e-global-color-{elementor_id}, {tokens[var]});")
+    for var, (elementor_id, family) in FONT_BRIDGE.items():
+        body.append(f"  {var}: var(--e-global-typography-{elementor_id}-font-family, {family}), Arial, sans-serif;")
+    root = "\n".join(f"  {k}: {v};" for k, v in tokens.items())
+    # Custom properties that use var() are resolved where they are declared. Re-declare on body
+    # every token that depends on a bridged token, so an Elementor change reaches it too. Tokens
+    # that go through --_theme--- variables are left alone: those resolve at :root in the clone.
+    refs = {k: set(re.findall(r"var\((--[\w-]+)", v)) for k, v in tokens.items()}
+    bridged = set(COLOR_BRIDGE) | set(FONT_BRIDGE)
+
+    def reaches(var: str, targets: set[str], seen: frozenset = frozenset()) -> bool:
+        return any(r in targets or (r not in seen and r in refs and reaches(r, targets, seen | {var})) for r in refs.get(var, ()))
+
+    themed = {k for k in tokens if k.startswith("--_theme---")}
+    dependents = [k for k in tokens if k not in bridged and reaches(k, bridged)
+                  and (k in themed or not reaches(k, themed))]
+    body += [f"  {k}: {tokens[k]};" for k in dependents]
+    return (
+        HEADER.format(title="KV Films design tokens: fonts, :root variables, Elementor bridge")
+        + "\n/* Fonts (self-hosted; licences pending, see docs/00-audit.md R3) */\n"
+        + fonts_css(font_faces)
+        + "\n\n/* Tokens exported by Webflow (fluid sizes run from 20rem to 90rem viewports) */\n:root {\n"
+        + root
+        + "\n}\n\n/*\n * Elementor bridge: when Elementor Site Settings define these globals, they win;\n"
+        + " * otherwise the Webflow value applies. Declared on body because Elementor prints\n"
+        + " * its globals on the body kit class.\n */\nbody {\n"
+        + "\n".join(body)
+        + "\n}\n"
+    )
+
+
+def port_embeds() -> dict[str, list[str]]:
+    outputs: dict[str, list[str]] = defaultdict(list)
+    seen: set[str] = set()
+    for ts in sorted(CONTENT.glob("*.ts")):
+        text = ts.read_text(encoding="utf-8")
+        for match in re.finditer(r'export const (\w+) = ("(?:[^"\\]|\\.)*");', text, re.S):
+            soup = BeautifulSoup(json.loads(match.group(2)), "html.parser")
+            for style in soup.find_all("style"):
+                css = (style.string or "").strip()
+                if not css or css in seen:
+                    continue
+                seen.add(css)
+                owner = next((p.get("class")[0] for p in style.parents
+                              if p.get("class") and (p.get("class")[0].endswith("_wrap") or p.get("class")[0] == "page_code_wrap")), "")
+                target = next((t for cls, start, t in EMBEDS if cls == owner and (not start or css.lstrip("/* -").startswith(start) or start in css[:80])), "MISSING")
+                if target == "MISSING":
+                    raise SystemExit(f"unmapped <style> under .{owner} in {ts.name}: {css[:60]!r}")
+                if target:
+                    outputs[target].append(f"/* Source: .{owner} embed in kvfilms/site-content/{ts.name} */\n{css}\n")
+    return outputs
+
+
+def project_css() -> str:
+    src = (ROOT / "kvfilms/lib/projectPage.ts").read_text(encoding="utf-8")
+    return re.search(r"const PROJECT_CSS = `(.*?)`;", src, re.S).group(1).strip() + "\n"
+
+
+def write(rel: str, content: str) -> None:
+    path = OUT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    print(f"  {path.relative_to(ROOT)}  {len(content) // 1024} KB")
+
+
+def main() -> None:
+    lines, tokens = port_compiled()
+    write("webflow/webflow.css", HEADER.format(title="Webflow compiled CSS: shared and all page files, merged in cascade order") + "\n".join(lines) + "\n")
+    write("tokens.css", tokens_css(tokens))
+    for rel, chunks in port_embeds().items():
+        write(rel, HEADER.format(title=f"Inline Webflow embeds: {rel}") + "\n".join(chunks))
+    write("templates/single-project.css", HEADER.format(title="Project single page (from kvfilms/lib/projectPage.ts)") + project_css())
+
+
+if __name__ == "__main__":
+    main()
