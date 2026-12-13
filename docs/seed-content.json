@@ -1,0 +1,1215 @@
+{
+  "_source": "kvfilms/site-content/*.ts",
+  "_generator": "scripts/audit/extract_clone.py",
+  "GL-01 Header": {
+    "skip_link": "Skip to main content",
+    "menu_desktop": [
+      "Work",
+      "Who We Are",
+      "News"
+    ],
+    "menu_mobile": [
+      "Work",
+      "Who We Are",
+      "News",
+      "Contact Us"
+    ],
+    "marquee_text": "ALWAYS IN PURSUIT //",
+    "links": [
+      {
+        "href": "#main",
+        "text": "Skip to main content"
+      },
+      {
+        "href": "/work",
+        "text": "Work"
+      },
+      {
+        "href": "/why",
+        "text": "Who We Are"
+      },
+      {
+        "href": "/news",
+        "text": "News"
+      },
+      {
+        "href": "/contact",
+        "text": "Contact Us"
+      },
+      {
+        "href": "https://vimeo.com/kvfilms",
+        "text": "Vimeo"
+      },
+      {
+        "href": "https://www.instagram.com/kvfilms/",
+        "text": "Instagram"
+      },
+      {
+        "href": "https://www.linkedin.com/company/kvfilms",
+        "text": "LinkedIn"
+      },
+      {
+        "href": "/",
+        "text": ""
+      }
+    ],
+    "logo_images": []
+  },
+  "GL-05 Footer": {
+    "texts": [
+      "Work",
+      "Why KV",
+      "News",
+      "Vimeo",
+      "Instagram",
+      "LinkedIn",
+      "Always in pursuit.",
+      "Built with care,",
+      "backed with craft",
+      "Get In Touch",
+      "Subscribe to our NEWSLETTER",
+      "Email",
+      "Thank you! Your submission has been received!",
+      "Oops! Something went wrong while submitting the form.",
+      "2025 KV Films",
+      "All Rights Reserved"
+    ],
+    "links": [
+      {
+        "href": "/work",
+        "text": "Work"
+      },
+      {
+        "href": "/why",
+        "text": "Why KV"
+      },
+      {
+        "href": "/news",
+        "text": "News"
+      },
+      {
+        "href": "https://vimeo.com/kvfilms",
+        "text": "Vimeo"
+      },
+      {
+        "href": "https://www.instagram.com/kvfilms/",
+        "text": "Instagram"
+      },
+      {
+        "href": "https://www.linkedin.com/authwall?trk=bf&trkInfo=AQFjJoBVLVOzdwAAAZmgBFLwjARpx58sd1hlTsxNR-bIa5SUiUzqoLgKAtfQn2sM2hvmokFd2VFJxXf-DSQsOuvFra9nGtZvlaR0iNCqnofdjIsIu5ELJILh8TPyiSWp-NxX-Us=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fkvfilms",
+        "text": "LinkedIn"
+      },
+      {
+        "href": "/contact",
+        "text": "Get In Touch"
+      }
+    ],
+    "newsletter_form": {
+      "action": "https://kvfilms.us6.list-manage.com/subscribe/post?u=beff8193cb5cdf0bbfcf500bc&amp;id=0ee5fe12b0&amp;f_id=00bffee5f0",
+      "fields": [
+        {
+          "name": "EMAIL",
+          "type": "email",
+          "placeholder": "Subscribe"
+        }
+      ]
+    }
+  },
+  "GL-03 Loading screen": {
+    "logo_items": 15
+  },
+  "HOME-01 Hero": {
+    "heading": "Always In PURSUIT",
+    "button": {
+      "href": "/work",
+      "text": "SEE OUR WORK"
+    },
+    "background_video": "https://player.vimeo.com/progressive_redirect/playback/1122238458/rendition/1080p/file.mp4?loc=external&signature=e93451550e238e2d2009931d2bd95c63f374030cfadd8a85505f13a6fd9182af",
+    "wordmark": [
+      {
+        "src": "/site/kv/kv-wordmark.svg",
+        "alt": "KV Films"
+      }
+    ]
+  },
+  "HOME-02 Services": {
+    "heading": "What We Do",
+    "intro_strong": "KV Films is a production partner driven by pursuit.",
+    "intro_text": "To us, that’s simple: grow every day, put people first, and never settle. With a roster of bold talent and a team built for collaboration, we partner with brands and agencies to chase work that’s impossible to ignore.",
+    "cards": [
+      {
+        "title": "Creative",
+        "text": "Ideas worth chasing start here. We ground them in research, sharpen them through collaboration, and build them to resonate with audiences and brands.",
+        "items": [
+          "Campaign Development",
+          "Content Strategy",
+          "Story Ideation"
+        ],
+        "image": {
+          "src": "/site/68be24b22b086720602bcd38/68dc0b70cee114b02a86b50c_Creative.webp",
+          "alt": "Backstage view of a theater production with actors standing in a line under stage lights and a technician holding a control tablet."
+        }
+      },
+      {
+        "title": "Production",
+        "text": "From first call to final shot, our crews work fast, precise, and adaptable. Whether it’s a lean shoot or a full campaign, we keep the process sharp and the energy high.",
+        "items": [
+          "Producing & Logistics",
+          "On-Set Production",
+          "Specialty Capture"
+        ],
+        "image": {
+          "src": "/site/68be24b22b086720602bcd38/68dc0b709ce4c0c1a81fbabb_Production.webp",
+          "alt": "Man operating professional camera rig in a flooded room while another person sits in a kayak reading a map."
+        }
+      },
+      {
+        "title": "Post",
+        "text": "This is where stories land. Editorial, sound, color, and VFX converge to give every frame intention, and leave a mark that sticks with people long after they’ve seen it.",
+        "items": [
+          "Editorial",
+          "Sound Design",
+          "Color",
+          "VFX & Motion"
+        ],
+        "image": {
+          "src": "/site/68be24b22b086720602bcd38/68dc0b70369d35aecab8a49c_Post.webp",
+          "alt": "Silhouettes of a film crew operating a camera and a person standing in front on a dimly lit stage with blue-green lighting."
+        }
+      }
+    ]
+  },
+  "HOME-03 Featured work": {
+    "heading": "BUILT FOR THE CHASE",
+    "subheading": "A few projects that make us proud.",
+    "eyebrow": "FEATURED WORK",
+    "cards": [
+      {
+        "title": "Always in Pursuit",
+        "texts": [
+          "Always in Pursuit",
+          "Jack Linderman",
+          "Format:",
+          "Formula 4 x KartChaser"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e56d87b1eabf7dff5a5a03_kart-to-car_1.3.10.webp",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435923/rendition/720p/file.mp4%20%28720p%29.mp4?loc=external&signature=ae7d68d9bcaa82c4de4548fd550dfd0f6f79416587c107975b87f8f76f25fc78"
+      },
+      {
+        "title": "Cable Mayhem",
+        "texts": [
+          "Cable Mayhem",
+          "KV Films",
+          "Format:",
+          "Commercial"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e574a462bf9f595b5f32e1_salomon_1.9.5.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435988/rendition/720p/file.mp4?loc=external&signature=fd51e1d34030797da06ac073181e63687a38bb4d8d0af767254e5219d04c5023"
+      },
+      {
+        "title": "DP & AC",
+        "texts": [
+          "DP & AC",
+          "Jack Linderman",
+          "Format:",
+          "Branded Content"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e87014dd92b779873f02d9_First-Frame-Thumb_1.1.1.jpg",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1122248725/rendition/720p/file.mp4?loc=external&signature=e5eccb73e647df8ef69d3dca470d1370aa6a27a803a76601dc694aca6fc155e4"
+      },
+      {
+        "title": "Goats",
+        "texts": [
+          "Goats",
+          "Jack Linderman",
+          "Format:",
+          "Branded Content"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e57b70450db462cee8c971_hancock_1.4.3.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116436066/rendition/720p/file.mp4?loc=external&signature=59f1a9aa7b0469a2ef1bd52208a292b677c67335e750b70947245dd3641ad81a"
+      },
+      {
+        "title": "Hole 9",
+        "texts": [
+          "Hole 9",
+          "KV Films",
+          "Format:",
+          "Commercial"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e807e09b5105c35c6cd576_bake-it-till-you-make-it_1.1.1.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1123324482/rendition/720p/file.mp4?loc=external&signature=91411a5aeb6055ff8f34346276f75cc2f992fc52a8acbc4c1c73444a06df1dd2"
+      }
+    ],
+    "button": {
+      "href": "/work",
+      "text": "View All Works"
+    }
+  },
+  "HOME-05 Pillars": {
+    "heading": "ALWAYS IN PURSUIT",
+    "subheading": "Pursuit isn’t a mantra, it’s a practice",
+    "cards": [
+      {
+        "title": "People First",
+        "text": "Great work starts with great crews. We build environments where trust, respect, and collaboration power the process."
+      },
+      {
+        "title": "BUILD TO ENDURE",
+        "text": "We create work that meets the moment, built with clarity so each frame is relevant today and resonant tomorrow."
+      },
+      {
+        "title": "DRIVE FORWARD",
+        "text": "Excellence isn’t a finish line. The chase for better drives us to move with intent."
+      }
+    ],
+    "button": {
+      "href": "/why",
+      "text": "Hear Our Heart"
+    }
+  },
+  "HOME-06 Gallery": {
+    "heading": "Fuel For Tomorrow's Brands",
+    "images": [
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea4cee34b76ddee21a427_Always-in-Pursuit.avif",
+        "alt": "Always In Pursuit - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea4d49f90693c9dcf1039_Cable-Mayhem.avif",
+        "alt": "Cable Mayhem - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea8e5b1292fab5bf2346a_Crew-Teddy.avif",
+        "alt": "Crew Teddy - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea4de4d093c0e39f959af_DP-&-AC.avif",
+        "alt": "DP & AC - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dfdd63aabac74da27d0802_Dyna-Fogger.avif",
+        "alt": "Dyna Fogger - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea500985dc919c77ed44a_Goats.avif",
+        "alt": "Goats - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea5243560b5565356a23f_Hole-9.avif",
+        "alt": "Hole - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea532ca4f51e705a5d6e8_Indianapolis-.avif",
+        "alt": "Indianapolis - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea547ddc7d50f2a71d326_Last-looks-.avif",
+        "alt": "Last Looks - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea55891c92920df16a44c_Pilot-Launch.avif",
+        "alt": "Pilot Launch - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea568ca4f51e705a5e632_Set-Vibes.avif",
+        "alt": "Set Vibes - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea5778628a5f35497ea68_Tail-Slate.avif",
+        "alt": "Tail Slate - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea5912f81eb710d51d8db_Take-a-bow.avif",
+        "alt": "Take a bow - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea5a3830ab225481d6da5_Wet-Set.avif",
+        "alt": "Wet Set - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      },
+      {
+        "src": "/site/68c31a3a3e7538aa08b4a8c0/68dea5ccf3d3c407868160a5_Work-Worth-Doing-.avif",
+        "alt": "Work Worth Doing - KV Films is a production partner driven by pursuit. We team up with brands and agencies to craft commercials, branded films, and campaigns built on craft and culture."
+      }
+    ]
+  },
+  "HOME-07 News": {
+    "heading": "STUDIO UPDATES",
+    "button": {
+      "href": "/news",
+      "text": "View All"
+    },
+    "cards": [
+      {
+        "texts": [
+          "Jan 29, 2026",
+          "Work Worth Doing",
+          "Written by",
+          "Jack Linderman"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/697b7928171d03cbb853fc22__MG_0708-copy.jpg",
+          "alt": "Work Worth Doing"
+        }
+      },
+      {
+        "texts": [
+          "Oct 17, 2025",
+          "Merch Drop: Pursuit",
+          "Written by",
+          "KV FILMS"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68f1adaeb46bd2b5590a880d_banner-2_1.2.1.jpg",
+          "alt": "Merch Drop: Pursuit"
+        }
+      },
+      {
+        "texts": [
+          "Oct 8, 2025",
+          "On Set: Hole 9",
+          "Written by",
+          "KV FILMS"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e547f67b1b1c006b6a601f_DSC08143-Cade-Chudy.avif",
+          "alt": "On Set: Hole 9"
+        }
+      }
+    ]
+  },
+  "HOME-08 Testimonials": {
+    "heading": "Testimonials",
+    "items": [
+      {
+        "label": "Brand Partner",
+        "quote": "Working with the team at KV FILMS for this project was exceptional. The overall vision for the project was brought to life and the team delivered an absolutely stunning production. From pre-production all the way through post everything was handled with care, professionalism, and integrity. The crews were aligned and focused and it showed in their work. The final piece had an incredible amount of artistic detail. The end result was a video that inspired, moved, and created buzz for our brand.",
+        "author": [
+          "Eric Eicher",
+          "Chief Marketing Officer"
+        ]
+      },
+      {
+        "label": "Agency Partner",
+        "quote": "\"We brought KV FILMS in as our production partner to help bring our campaign to life. They had the kind of enthusiasm you want in a director & production company. They were genuinely excited about our campaign vision and helped us plus it up in the right ways. Their team found clever ways to keep a tough shoot running smoothly, balancing natural light and a packed schedule, and they stayed true to the tone and pacing we set out to capture. The spots turned out great, and honestly, I just liked working with these dudes.\"",
+        "author": [
+          "Agency Partner",
+          "Michael Thaman, Associate Creative Director"
+        ]
+      },
+      {
+        "label": "Production Partner",
+        "quote": "\"The KV FILMS team was great to partner with on our recent brand campaign. They took a difficult brief and limited budget, then delivered on it with excellence. Add to that they were both professional and fun to work with!\"",
+        "author": [
+          "Luke Oppliger",
+          "Head of Creative & Content, T. Marzetti Company"
+        ]
+      },
+      {
+        "label": "Commercial Client",
+        "quote": "\"KV FILMS has a rare creative vision that goes beyond just telling a story. They bring it to life in ways that feel unforgettable. They created a film that captured the emotion, nuance and power of the sport with a level of care and authenticity that's hard to find. More than just professionals, they became friends who genuinely cared about making this project special, and in turn left me with memories I will treasure forever.\"",
+        "author": [
+          "Vaughn Beesley",
+          "Driver"
+        ]
+      },
+      {
+        "label": "Brand Team",
+        "quote": "“Their professionalism is top-notch, evident in every aspect of their work from start to finish. Not only are they truly experts in their craft, but they are also incredibly personable and easy to work with. They have a knack for making clients feel comfortable and confident throughout the entire process. I've worked with many production companies, and I have to say that I've really, really enjoyed working with KV FILMS. They make the process fun. They consistently deliver exceptional results and are an absolute joy to collaborate with.\"",
+        "author": [
+          "Brian Shaw",
+          "Director of Production"
+        ]
+      },
+      {
+        "label": "Marketing Partner",
+        "quote": "\"From day one, the KV FILMS team really got our vision and brought it to life with incredible creativity and skill. They go above any beyond just executing ideas - they add their own unique flair and passion to everything, which makes the final product shine. They keep the lines of communication open, and have this great ability to make everyone feel comfortable and confident on set. KV FILMS makes the production process fun from start to finish and consistently delivers exceptional results.\"",
+        "author": [
+          "Konah Williams",
+          "Agency Producer"
+        ]
+      },
+      {
+        "label": "Creative Partner",
+        "quote": "\"As a marketing agency, we work with many vendors to help us produce the best results possible for our clients. While most of these vendors simply execute on a tactic, KV FILMS goes far beyond that - bringing their experience and expertise with video to add another level of value for us. They just don't execute our ideas, they help us develop ideas - moving them from the realm of simply a vendor - to a partner.\"",
+        "author": [
+          "Jeff Richards",
+          "Creative Partner"
+        ]
+      }
+    ]
+  },
+  "HOME-09 CTA": {
+    "heading": "Got Something Worth Chasing?",
+    "button": {
+      "href": "/contact",
+      "text": "Drop Us A Line"
+    },
+    "stickers": [
+      {
+        "src": "/site/68be24b22b086720602bcd38/68c3328ca9b8690ce0675ec6_home-cta_sticky-card-01.avif",
+        "alt": "Black and white illustration of a motorcycle racer leaning forward on a bike inside a white oval with a red border, text reading 'KV FILMS' and 'SINCE 2020'."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68c3328ca3d8c04b03ac2f33_home-cta_sticky-card-02.avif",
+        "alt": "Stylized letter P logo with three vertical red bars on the left and three curved blue lines forming the rest on the right."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68c3349d01c75df68bb05c14_home-cta_sticky-card-03-(1).avif",
+        "alt": "Black and white logo with a film camera lens, the letter 'F' with a star, and text 'A Video Production Company' and 'Always in Pursuit'."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68c3328d3b870fc72d0e251b_home-cta_sticky-card-04.avif",
+        "alt": "Oval logo with a white racing car in the center and the word 'KV FILMS' written twice in black and white on a red and blue background."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68c3328c5da6b5bef7d9b3af_home-cta_sticky-card-05.avif",
+        "alt": "Black silhouette of a running horse with the words 'ALWAYS IN PURSUIT' and 'KV FILMS' inside."
+      }
+    ]
+  },
+  "WORK-01 Hero": {
+    "items": [
+      "Always in Pursuit",
+      "Cable Mayhem",
+      "DP & AC"
+    ],
+    "videos": [
+      "https://player.vimeo.com/progressive_redirect/playback/1116435923/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=12be9ae00bc1042436b1eb03754427365a1e5a7c36df79fbf14f1a23cb5250f7",
+      "https://player.vimeo.com/progressive_redirect/playback/1116435988/rendition/1080p/file.mp4?loc=external&signature=806f50c713e951534a51b5186485ee7e96588973a21b16ee37ad4332d6c41683",
+      "https://player.vimeo.com/progressive_redirect/playback/1122248725/rendition/1080p/file.mp4?loc=external&signature=2e5529cca6409dcb8f32a3511d649d6687b13a6adaca6bd622f7ac57789b0cfa"
+    ]
+  },
+  "WORK-02 List": {
+    "heading": "Work BUILT ON trust",
+    "view_buttons": [
+      "Index",
+      "Grid",
+      "View Project",
+      "View Project",
+      "View Project",
+      "View Project",
+      "View Project",
+      "View Project",
+      "View Project",
+      "View Project"
+    ],
+    "index_items": [
+      {
+        "title": "Always in Pursuit",
+        "texts": [
+          "Always in Pursuit",
+          "Format: Branded Film",
+          "Director: Jack Linderman",
+          "A brand film built on the pursuit of craft, shot across Vapi and Mumbai.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e56d87b1eabf7dff5a5a03_kart-to-car_1.3.10.webp",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435923/rendition/720p/file.mp4%20%28720p%29.mp4?loc=external&signature=ae7d68d9bcaa82c4de4548fd550dfd0f6f79416587c107975b87f8f76f25fc78"
+      },
+      {
+        "title": "Cable Mayhem",
+        "texts": [
+          "Cable Mayhem",
+          "Format: Commercial",
+          "Director: KV Films",
+          "High-energy commercial spot for a consumer electronics launch.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e574a462bf9f595b5f32e1_salomon_1.9.5.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435988/rendition/720p/file.mp4?loc=external&signature=fd51e1d34030797da06ac073181e63687a38bb4d8d0af767254e5219d04c5023"
+      },
+      {
+        "title": "DP & AC",
+        "texts": [
+          "DP & AC",
+          "Format: Branded Content",
+          "Director: Jack Linderman",
+          "A look behind the lens at the camera department in action.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e87014dd92b779873f02d9_First-Frame-Thumb_1.1.1.jpg",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1122248725/rendition/720p/file.mp4?loc=external&signature=e5eccb73e647df8ef69d3dca470d1370aa6a27a803a76601dc694aca6fc155e4"
+      },
+      {
+        "title": "Goats",
+        "texts": [
+          "Goats",
+          "Format: Branded Content",
+          "Director: Jack Linderman",
+          "Unconventional storytelling for a lifestyle brand campaign.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e57b70450db462cee8c971_hancock_1.4.3.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116436066/rendition/720p/file.mp4?loc=external&signature=59f1a9aa7b0469a2ef1bd52208a292b677c67335e750b70947245dd3641ad81a"
+      },
+      {
+        "title": "Hole 9",
+        "texts": [
+          "Hole 9",
+          "Format: Commercial",
+          "Director: KV Films",
+          "Sport-focused commercial captured on location.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e807e09b5105c35c6cd576_bake-it-till-you-make-it_1.1.1.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1123324482/rendition/720p/file.mp4?loc=external&signature=91411a5aeb6055ff8f34346276f75cc2f992fc52a8acbc4c1c73444a06df1dd2"
+      },
+      {
+        "title": "Indianapolis",
+        "texts": [
+          "Indianapolis",
+          "Format: Commercial",
+          "Director: KV Films",
+          "On-set moments in the final minutes before the shot.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e5852737d4922ad73947b7_closer-to-home_1.3.4.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435733/rendition/720p/file.mp4?loc=external&signature=1d0bd85be7d600cc7cd92cf218d4192dabf6e4f38dbba0c6bc6d6c11072c76c6"
+      },
+      {
+        "title": "Last Looks",
+        "texts": [
+          "Last Looks",
+          "Format: Campaign",
+          "Director: Jack Linderman",
+          "Short documentary following a creative’s journey across cities.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e58752387ae3558e28e5b2_dgtt_1.2.12.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435800/rendition/720p/file.mp4?loc=external&signature=003b76333db6c61818ba6ba80e2a092ecf77b6f6af0e2a6770845cee380640b9"
+      },
+      {
+        "title": "Pilot Launch",
+        "texts": [
+          "Pilot Launch",
+          "Format: Campaign",
+          "Director: KV Films",
+          "Multi-platform campaign launch for an automotive client.",
+          "View Project"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e589d2ad1acd80003d9439_electric-ideas_1.9.8.avif",
+          "alt": ""
+        },
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435830/rendition/720p/file.mp4?loc=external&signature=49c8e9e5ccd9abf246f7f2927f2854d365876040675875f5a02ea91cd5a974d9"
+      }
+    ],
+    "grid_items": [
+      {
+        "texts": [
+          "Always in Pursuit",
+          "Jack Linderman",
+          "Format:",
+          "Formula 4 x KartChaser"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e56d87b1eabf7dff5a5a03_kart-to-car_1.3.10.webp",
+          "alt": ""
+        }
+      },
+      {
+        "texts": [
+          "Cable Mayhem",
+          "KV Films",
+          "Format:",
+          "Commercial"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e574a462bf9f595b5f32e1_salomon_1.9.5.avif",
+          "alt": ""
+        }
+      },
+      {
+        "texts": [
+          "DP & AC",
+          "Jack Linderman",
+          "Format:",
+          "Branded Content"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e87014dd92b779873f02d9_First-Frame-Thumb_1.1.1.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "texts": [
+          "Goats",
+          "Jack Linderman",
+          "Format:",
+          "Branded Content"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e57b70450db462cee8c971_hancock_1.4.3.avif",
+          "alt": ""
+        }
+      },
+      {
+        "texts": [
+          "Hole 9",
+          "KV Films",
+          "Format:",
+          "Commercial"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e807e09b5105c35c6cd576_bake-it-till-you-make-it_1.1.1.avif",
+          "alt": ""
+        }
+      },
+      {
+        "texts": [
+          "Indianapolis",
+          "KV Films",
+          "Format:",
+          "Documentary"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e5852737d4922ad73947b7_closer-to-home_1.3.4.avif",
+          "alt": ""
+        }
+      },
+      {
+        "texts": [
+          "Last Looks",
+          "Jack Linderman",
+          "Format:",
+          "Branded Film"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e58752387ae3558e28e5b2_dgtt_1.2.12.avif",
+          "alt": ""
+        }
+      },
+      {
+        "texts": [
+          "Pilot Launch",
+          "KV Films",
+          "Format:",
+          "Campaign"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68e589d2ad1acd80003d9439_electric-ideas_1.9.8.avif",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "WORK-03 CTA": {
+    "texts": [
+      "Looking for something specific?",
+      "Tell us what you’re chasing. We’ll send you a relevant reel.",
+      "Drop Us A Line"
+    ],
+    "button": {
+      "href": "/contact",
+      "text": "Drop Us A Line"
+    },
+    "image": [
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d6097060824f7077fea08c_work-cta-image.avif",
+        "alt": ""
+      }
+    ]
+  },
+  "WHY-01 Hero": {
+    "heading": "Always In Pursuit.",
+    "text": "KV Films brings together talent, ideas, and opportunity through a culture of respect, curiosity, and collaboration. Our focus stays simple: create the space where great work feels inevitable.",
+    "trail_images": [
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d8a2313a461bbe0c032f27_about-hero-image-01.avif",
+        "alt": "Man adjusting a professional ARRI Alexa camera mounted on a tripod indoors."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d8a2311e248e43ddbcf772_about-hero-image-02.avif",
+        "alt": "Man wearing sunglasses and a cap talks to a race car driver in full helmet and suit."
+      },
+      {
+        "src": "/site/kv/kv-sticker.svg",
+        "alt": "KV Films"
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d8a23210044d9b1b215a78_about-hero-image-04.avif",
+        "alt": "Two men operating professional video camera equipment outdoors near a wooden fence and tall green shrubs."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68e91c63a35da72154c38347_DSC05689.webp",
+        "alt": "Man wearing a cap operating a professional camera mounted on a stabilizer outdoors near a fence at sunset."
+      },
+      {
+        "src": "/site/kv/kv-mark.svg",
+        "alt": "KV Films"
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d8a2313dc6415f4450423f_about-hero-image-03.avif",
+        "alt": "Man wearing headphones and a hoodie writing on a clipboard in a cozy room."
+      },
+      {
+        "src": "/images/_MG_0708-copy.jpg",
+        "alt": "KV Films"
+      }
+    ]
+  },
+  "WHY-02 Statement": {
+    "lines": [
+      "Always chase better.",
+      "Say it straight.",
+      "Own the process.",
+      "Invest in relationships.",
+      "Check the ego at the door."
+    ],
+    "image": [
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bf05b05b66ef57dc9d7_94f3a4e41acfd1f6f106f482f7a4aa76_contact-marquee-image-03.avif",
+        "alt": "Woman relaxing on striped lounge chair outdoors, holding a small white dog, with a towel on her forehead and a vintage fan nearby."
+      }
+    ]
+  },
+  "WHY-03 Gallery": {
+    "images": [
+      {
+        "src": "/site/68be24b22b086720602bcd38/68e801cae1977f52866747b1_5Q2A9740-Keri-Meal.avif",
+        "alt": "Young man wearing black cap and shirt holding a film clapperboard outdoors in a sunny garden setting."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68e801787c359afc54972504_DSCF1708.avif",
+        "alt": "Two men indoors wearing headsets; one is sitting on a wooden bench smiling with a cap, the other is sitting in a ball pit holding two large teddy bears and smiling."
+      }
+    ]
+  },
+  "WHY-04 Reasons": {
+    "heading": "Our Mommas Raised Us Right.",
+    "subheading": "We were taught the work matters, but how you show up matters more.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Do the job with care.",
+        "text": "We approach every project with the same level of attention, whether it’s a small shoot or a national campaign. Care is our baseline."
+      },
+      {
+        "number": "02",
+        "title": "Treat people with respect.",
+        "text": "From clients to crew, everyone deserves honesty, trust, and appreciation for their time and talent."
+      },
+      {
+        "number": "03",
+        "title": "Protect the creative.",
+        "text": "We don’t just execute briefs. We guard the vision and collaborate to make sure the work hits its potential."
+      },
+      {
+        "number": "04",
+        "title": "Leave ego at the door.",
+        "text": "Big work doesn’t come from big egos. We believe respect and humility create the best environment for excellence."
+      }
+    ]
+  },
+  "WHY-06 Philosophy scroll": {
+    "panels": [
+      {
+        "panel": "is-panel-01",
+        "texts": [
+          "The KV Films Philosophy",
+          "We’re built around one idea: the right partnership creates better work."
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/6917936f5300f56b9828cc12_philosophy-image.avif",
+            "alt": "Black and white photo of a person in a cowboy hat leaning on a fence with horses grazing in the background."
+          },
+          {
+            "src": "/site/kv/kv-wordmark.svg",
+            "alt": "KV Films"
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-02",
+        "texts": [
+          "We exist at the intersection of",
+          "brands, agencies, and directors",
+          "building partnerships where trust and creative clarity drive everything forward."
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/691799d1f8dd1068e854a4f3_creative-drive-image-01.avif",
+            "alt": "Two men standing outdoors on grass near a professional video camera mounted on a tripod under a blue sky."
+          },
+          {
+            "src": "/site/68be24b22b086720602bcd38/691799d23f1390ffa732333b_creative-drive-image-02.avif",
+            "alt": "Person filming with a camera on a tripod in a grassy field with horses and a man in a cowboy hat in the background."
+          },
+          {
+            "src": "/site/68be24b22b086720602bcd38/691799d1c067f8bd18fe1037_creative-drive-image-03.avif",
+            "alt": "Man wearing a beige jacket and black vest running indoors next to professional video camera equipment against a dark background."
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-03",
+        "texts": [
+          "We believe in doing the work with integrity, not ego.",
+          "We believe creativity has weight. It earns attention. It builds trust. It moves people. And we believe production should feel like partnership, not transaction."
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/6924c82508c0caee948c1b7a_about-sequence-img-02.avif",
+            "alt": "Man wearing headphones and a cap crouches beside a go-kart racer in helmet and suit, inspecting the vehicle."
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-04",
+        "texts": [
+          "How We",
+          "Work"
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/6924c82b9812c58108aa3053_about-sequence-img-01.avif",
+            "alt": "Two men by an outdoor pool operating a professional video camera on a tripod, one wearing a blue patterned shirt and headphones, the other wearing sunglasses and a white shirt."
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-05",
+        "texts": [
+          "Creative Partnership",
+          "We help define and develop ideas alongside agencies and brands, working with directors whose instincts align with the heart of the story.",
+          "Sometimes we originate the concept.",
+          "Sometimes we elevate it. Always, we protect it."
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/6924c82531c0cfe1172c6248_about-sequence-img-03.avif",
+            "alt": "Two men wearing headsets, one sitting in a small ball pit holding two large teddy bears, the other leaning on a wooden divider, both smiling indoors."
+          },
+          {
+            "src": "/site/68be24b22b086720602bcd38/6924c82ba58e7c5209552304_about-sequence-img-04.avif",
+            "alt": "Group of 14 people smiling and posing in a coffee shop with a menu board in the background."
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-06",
+        "texts": [
+          "Production Excellence",
+          "We bring clarity and control to the chaos of production, scaling each project to meet its creative potential."
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/6924c825901b2c3d0b53e1a8_about-sequence-img-05.avif",
+            "alt": "Man wearing a cap operating a professional video camera outdoors with a rural landscape in the background."
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-07",
+        "texts": [
+          "Post Integrity",
+          "We finish with care, combining in-house capability with top specialist shops to bring every project home through color, sound design, mix, VFX, and motion."
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/6924c825223a99c1d4ef4269_about-sequence-img-06.avif",
+            "alt": "A woman feeding and petting goats in an outdoor field while a camera operator films her with professional equipment."
+          },
+          {
+            "src": "/site/68be24b22b086720602bcd38/6924c8247ce88dae376ded7f_about-sequence-img-07.avif",
+            "alt": "Person in helmet and racing gear driving a go-kart on a track."
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-08",
+        "texts": [
+          "Our Point Of View"
+        ],
+        "images": [],
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1116435830/rendition/1080p/file.mp4?loc=external&signature=6b0ec75d2279e6246b2d7790d2da4056a5022190a4c312b1cd7a24a3323880b7"
+      },
+      {
+        "panel": "is-panel-09",
+        "texts": [
+          "We don’t see creative, production, and post as separate phases: they’re one continuous pursuit.",
+          "Each is a reflection of partnership between idea and execution, client and crew, director and story.",
+          "That’s how we make work that moves people."
+        ],
+        "images": [
+          {
+            "src": "/site/68be24b22b086720602bcd38/6918cec6c08fb4be3df1b7bf_vision-image-01.avif",
+            "alt": "Circular emblem with a black director’s chair in the center on a blue background, text around the edge reads 'KV FILMS ALWAYS IN PURSUIT' and 'SINCE 2020' above the chair."
+          },
+          {
+            "src": "/images/Crew-Teddy.avif",
+            "alt": "KV Films"
+          },
+          {
+            "src": "/site/68be24b22b086720602bcd38/6918d13c95dd2d43bc182135_a.avif",
+            "alt": "Retro film crew equipment box labeled 'KV FILMS' with a running horse graphic on the screen."
+          }
+        ],
+        "video": ""
+      },
+      {
+        "panel": "is-panel-10",
+        "texts": [
+          "Always in pursuit",
+          "Contact Us"
+        ],
+        "images": [],
+        "video": "https://player.vimeo.com/progressive_redirect/playback/1122238458/rendition/1080p/file.mp4?loc=external&signature=e93451550e238e2d2009931d2bd95c63f374030cfadd8a85505f13a6fd9182af"
+      }
+    ],
+    "button": {
+      "href": "/contact",
+      "text": "Contact Us"
+    }
+  },
+  "NEWS-01 Hero": {
+    "heading": [
+      "Latest (",
+      "0",
+      ")"
+    ]
+  },
+  "NEWS-02 List": {
+    "items": [
+      {
+        "texts": [
+          "Jan 29, 2026",
+          "Work Worth Doing",
+          "Written by",
+          "Jack Linderman"
+        ],
+        "images": [
+          {
+            "src": "/site/68c31a3a3e7538aa08b4a8c0/697b7928171d03cbb853fc22__MG_0708-copy.jpg",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "texts": [
+          "Oct 17, 2025",
+          "Merch Drop: Pursuit",
+          "Written by",
+          "KV FILMS"
+        ],
+        "images": [
+          {
+            "src": "/site/68c31a3a3e7538aa08b4a8c0/68f1adaeb46bd2b5590a880d_banner-2_1.2.1.jpg",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "texts": [
+          "Oct 8, 2025",
+          "KV Films Steps Into Its Future",
+          "Written by",
+          "Jack Linderman"
+        ],
+        "images": [
+          {
+            "src": "/site/68c31a3a3e7538aa08b4a8c0/68e5426c7b1b1c006b68a96b_image4.avif",
+            "alt": ""
+          }
+        ]
+      },
+      {
+        "texts": [
+          "Oct 8, 2025",
+          "On Set: Hole 9",
+          "Written by",
+          "KV FILMS"
+        ],
+        "images": [
+          {
+            "src": "/site/68c31a3a3e7538aa08b4a8c0/68e547f67b1b1c006b6a601f_DSC08143-Cade-Chudy.avif",
+            "alt": ""
+          }
+        ]
+      }
+    ]
+  },
+  "CON-01 Hero": {
+    "texts": [
+      "In pursuit together",
+      "Contact us",
+      "Got something on the starting line? Let’s move it to the finish.",
+      "General inquiries:",
+      "hello@kvfilms.in"
+    ],
+    "links": [
+      {
+        "href": "mailto:hello@kvfilms.in",
+        "text": "hello@kvfilms.in"
+      }
+    ]
+  },
+  "CON-02 Directory": {
+    "people": [
+      {
+        "role": "EP | Founder",
+        "texts": [
+          "EP | Founder",
+          "Jack Linderman"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68d6a1bd009dc55c16013176_Jack-Linderman.webp",
+          "alt": ""
+        },
+        "links": []
+      },
+      {
+        "role": "Head of Production | Partner",
+        "texts": [
+          "Head of Production | Partner",
+          "Jacob Nobbe"
+        ],
+        "image": {
+          "src": "/site/68c31a3a3e7538aa08b4a8c0/68d6a1c85bd6376cc3425a73_Jacob-Nobbe.avif",
+          "alt": ""
+        },
+        "links": []
+      },
+      {
+        "role": "CFO | Partner",
+        "texts": [
+          "CFO | Partner",
+          "Brian Vaughan"
+        ],
+        "image": {
+          "src": "/images/Jack-Linderman.webp",
+          "alt": ""
+        },
+        "links": []
+      },
+      {
+        "role": "PR",
+        "texts": [
+          "PR",
+          "Public Relations"
+        ],
+        "image": {
+          "src": "/images/Jack-Linderman.webp",
+          "alt": ""
+        },
+        "links": []
+      }
+    ],
+    "emails_in_order": [
+      "mailto:kv@kvfilms.in",
+      "mailto:production@kvfilms.in",
+      "#",
+      "mailto:pr@kvfilms.in"
+    ],
+    "social": [
+      {
+        "href": "https://vimeo.com/kvfilms",
+        "text": "Vimeo"
+      },
+      {
+        "href": "https://www.instagram.com/kvfilms/",
+        "text": "Instagram"
+      },
+      {
+        "href": "https://www.linkedin.com/authwall?trk=bf&trkInfo=AQFjJoBVLVOzdwAAAZmgBFLwjARpx58sd1hlTsxNR-bIa5SUiUzqoLgKAtfQn2sM2hvmokFd2VFJxXf-DSQsOuvFra9nGtZvlaR0iNCqnofdjIsIu5ELJILh8TPyiSWp-NxX-Us=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fkvfilms",
+        "text": "LinkedIn"
+      }
+    ]
+  },
+  "CON-03 Marquee": {
+    "images": [
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bf01ba16bad36269ea7_contact-marquee-image-04.avif",
+        "alt": "Man filming a small brown and white goat outdoors with a large camera, while a woman nearby tends to the animals."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bedf755e44463dc9905_contact-marquee-image-02.avif",
+        "alt": "Black text on orange background reading 'KV FILMS ALWAYS IN PURSUIT VAPI' with star-like symbols on each side of 'IN'."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d8aeec6c4e9b3ac03c1cda_why-kv-image-(2).avif",
+        "alt": "Woman relaxing on a striped lounge chair with a small dog wearing a colorful hat, a striped towel, a blue book with red sunglasses on a wooden side table, and an electric fan nearby in a backyard setting."
+      },
+      {
+        "src": "/images/Set-Vibes.avif",
+        "alt": "KV Films"
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bf01ba16bad36269ea7_contact-marquee-image-04.avif",
+        "alt": "Man filming a small brown and white goat outdoors with a large camera, while a woman nearby tends to the animals."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bedf755e44463dc9905_contact-marquee-image-02.avif",
+        "alt": "Black text on orange background reading 'KV FILMS ALWAYS IN PURSUIT VAPI' with star-like symbols on each side of 'IN'."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bf05b05b66ef57dc9d7_94f3a4e41acfd1f6f106f482f7a4aa76_contact-marquee-image-03.avif",
+        "alt": "Woman relaxing on striped lounge chair outdoors, holding a small white dog, with a towel on her forehead and a vintage fan nearby."
+      },
+      {
+        "src": "/images/Set-Vibes.avif",
+        "alt": "KV Films"
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bf01ba16bad36269ea7_contact-marquee-image-04.avif",
+        "alt": "Man filming a small brown and white goat outdoors with a large camera, while a woman nearby tends to the animals."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bedf755e44463dc9905_contact-marquee-image-02.avif",
+        "alt": "Black text on orange background reading 'KV FILMS ALWAYS IN PURSUIT VAPI' with star-like symbols on each side of 'IN'."
+      },
+      {
+        "src": "/site/68be24b22b086720602bcd38/68d44bf05b05b66ef57dc9d7_94f3a4e41acfd1f6f106f482f7a4aa76_contact-marquee-image-03.avif",
+        "alt": "Woman relaxing on striped lounge chair outdoors, holding a small white dog, with a towel on her forehead and a vintage fan nearby."
+      },
+      {
+        "src": "/images/Set-Vibes.avif",
+        "alt": "KV Films"
+      }
+    ]
+  }
+}
