@@ -1,0 +1,31 @@
+{
+	"name": "weexalate/kvfilms-wp",
+	"description": "KV Films WordPress theme and companion plugin: development tooling (local WordPress, WP-CLI, coding standards).",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.1"
+	},
+	"require-dev": {
+		"johnpbloch/wordpress-core": "^7.2",
+		"wp-cli/wp-cli-bundle": "^2.11",
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"aaemnnosttv/wp-sqlite-db": "^1.3"
+	},
+	"config": {
+		"sort-packages": true,
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"johnpbloch/wordpress-core-installer": false,
+			"composer/installers": false
+		}
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"setup:local": "bash scripts/dev/setup-local.sh",
+		"pot": "wp i18n make-pot wp-content/themes/kvfilms wp-content/themes/kvfilms/languages/kvfilms.pot --domain=kvfilms --exclude=assets && wp i18n make-pot wp-content/plugins/kvfilms-core wp-content/plugins/kvfilms-core/languages/kvfilms-core.pot --domain=kvfilms-core"
+	}
+}

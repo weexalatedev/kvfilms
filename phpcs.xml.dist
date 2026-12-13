@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<ruleset name="KV Films">
+	<description>WordPress Coding Standards for the KV Films theme and companion plugin.</description>
+
+	<file>wp-content/themes/kvfilms</file>
+	<file>wp-content/plugins/kvfilms-core</file>
+
+	<exclude-pattern>*/assets/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.4"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="kvfilms"/>
+				<element value="kvfilms-core"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="kvf_"/>
+				<element value="KVF_"/>
+				<element value="Kvf_"/>
+				<element value="kvfilms"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Theme templates are named by the WordPress template hierarchy, not by class. -->
+	<rule ref="WordPress.Files.FileName">
+		<properties>
+			<property name="is_theme" value="true"/>
+		</properties>
+		<exclude-pattern>wp-content/plugins/*</exclude-pattern>
+	</rule>
+</ruleset>

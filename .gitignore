@@ -10,3 +10,14 @@ paragon_extract/
 npm-debug.log*
 .vercel
 *.tsbuildinfo
+
+# WordPress rebuild
+!/scripts/build/
+/vendor/
+/.local/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/debug.log
+wp-config.php
+*.sql
+*.sql.gz
